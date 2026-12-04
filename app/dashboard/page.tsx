@@ -2,11 +2,13 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { logout } from "@/app/auth/actions";
+import { connection } from "next/server";
 
 async function UserInfo() {
+  await connection();
+
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-
   // Lapisan kedua. Lapisan pertama sudah dijaga proxy.ts.
   if (!data?.claims) {
     redirect("/login");
